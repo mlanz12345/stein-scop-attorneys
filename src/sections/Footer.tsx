@@ -42,7 +42,7 @@ export default function Footer({ hideStatement = false }: FooterProps) {
               <h3 className="text-[10px] uppercase tracking-[0.35em] text-brand-accent font-bold">
                 Office
               </h3>
-              <p className="text-sm font-light text-white/50 leading-relaxed">
+              <p className="text-sm font-light text-white/70 leading-relaxed">
                 <a
                   href="https://maps.google.com/?q=Second+Floor+Capital+Hill+6+Benmore+Road+Morningside+Sandton"
                   className="address-link hover:text-brand-accent transition-colors block"
@@ -94,7 +94,7 @@ export default function Footer({ hideStatement = false }: FooterProps) {
               <h3 className="text-[10px] uppercase tracking-[0.35em] text-brand-accent font-bold">
                 Quick Links
               </h3>
-              <ul className="space-y-3 text-sm font-light text-white/50">
+              <ul className="space-y-3 text-sm font-light text-white/70">
                 <li><Link to="/about" className="hover:text-brand-accent transition-colors">About Us</Link></li>
                 <li><Link to="/practice-areas" className="hover:text-brand-accent transition-colors">Practice Areas</Link></li>
                 <li><Link to="/team" className="hover:text-brand-accent transition-colors">Our Team</Link></li>

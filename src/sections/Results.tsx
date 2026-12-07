@@ -97,7 +97,7 @@ function CaseCard({
           <div className="lg:w-3/4 flex-1">
             {/* Tag + Outcome */}
             <div className="flex flex-wrap items-center gap-3 mb-5">
-              <span className="text-[10px] uppercase tracking-[0.35em] text-white/50 font-medium">
+              <span className="text-[10px] uppercase tracking-[0.35em] text-white/70 font-medium">
                 {item.tag}
               </span>
               <span className="w-px h-3 bg-white/20" />
@@ -156,7 +156,7 @@ export default function Results() {
               <Editable id="results_title" defaultText="Proven Results" />
             </h2>
           </div>
-          <span className="text-[11px] uppercase tracking-[0.3em] font-bold text-white/40">
+          <span className="text-[11px] uppercase tracking-[0.3em] font-bold text-white/70">
             Selected Case Outcomes
           </span>
         </div>

@@ -60,7 +60,7 @@ export default function Hero() {
             className="w-1 h-1.5 rounded-full bg-brand-accent" 
           />
         </div>
-        <span className="text-[8px] uppercase tracking-[0.25em] text-white/40 font-bold font-sans">Scroll</span>
+        <span className="text-[8px] uppercase tracking-[0.25em] text-white/70 font-bold font-sans">Scroll</span>
       </motion.div>
     </section>
   );
