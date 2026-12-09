@@ -122,7 +122,7 @@ export default function AboutPage() {
       <section className="pt-36 pb-12 px-6 md:px-12 lg:px-24 bg-brand-cream border-b border-brand-border/60">
         <div className="max-w-7xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
             className="space-y-6"

@@ -162,9 +162,24 @@ export default function SilkWaveBackground({ className = '' }: SilkWaveBackgroun
       animationFrameId = window.requestAnimationFrame(tick);
     };
 
-    updateSize();
-    drawFrame(performance.now());
-    animationFrameId = window.requestAnimationFrame(tick);
+    let started = false;
+    let idleTimerId: ReturnType<typeof setTimeout> | null = null;
+    let idleCallbackId: number | null = null;
+
+    const startCanvasLoop = () => {
+      if (started || !isVisible) return;
+      started = true;
+      updateSize();
+      drawFrame(performance.now());
+      animationFrameId = window.requestAnimationFrame(tick);
+    };
+
+    // Yield initial paint frame so hero text renders before canvas animation starts
+    if ('requestIdleCallback' in window) {
+      idleCallbackId = (window as any).requestIdleCallback(startCanvasLoop, { timeout: 600 });
+    } else {
+      idleTimerId = setTimeout(startCanvasLoop, 250);
+    }
 
     let resizeRafId = 0;
     const resizeObserver = new ResizeObserver(() => {
@@ -195,6 +210,10 @@ export default function SilkWaveBackground({ className = '' }: SilkWaveBackgroun
     intersectionObserver.observe(container);
 
     return () => {
+      if (idleCallbackId !== null && 'cancelIdleCallback' in window) {
+        (window as any).cancelIdleCallback(idleCallbackId);
+      }
+      if (idleTimerId !== null) clearTimeout(idleTimerId);
       window.cancelAnimationFrame(animationFrameId);
       if (resizeRafId) window.cancelAnimationFrame(resizeRafId);
       resizeObserver.disconnect();

@@ -41,10 +41,10 @@ export default function TeamMemberPage() {
   }, [id]);
 
   const sanityCroppedUrl = liveAttorney?.image
-    ? urlFor(liveAttorney.image)?.width(800).auto('format').quality(85).url()
+    ? urlFor(liveAttorney.image)?.width(800).auto('format').quality(80).url()
     : null;
   const sanityHeroUrl = liveAttorney?.profileImage
-    ? urlFor(liveAttorney.profileImage)?.width(1600).auto('format').quality(85).url()
+    ? urlFor(liveAttorney.profileImage)?.width(800).auto('format').quality(80).url()
     : null;
 
   const member = localMember
@@ -133,7 +133,7 @@ export default function TeamMemberPage() {
       >
         {/* Left: text */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className="w-full md:w-1/2 min-w-0 p-8 sm:p-10 md:p-12 lg:p-16 xl:p-24 flex flex-col justify-center relative z-10"
@@ -188,7 +188,7 @@ export default function TeamMemberPage() {
 
         {/* Right: portrait */}
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.1 }}
           className={`w-full md:w-1/2 relative overflow-hidden border-t md:border-t-0 md:border-l border-white/10 ${
@@ -201,7 +201,9 @@ export default function TeamMemberPage() {
             <img
               src={member.image}
               alt={member.imageAlt}
-              decoding="async"
+              fetchPriority="high"
+              loading="eager"
+              decoding="sync"
               className="w-full h-full object-cover object-[center_20%]"
             />
           ) : (
