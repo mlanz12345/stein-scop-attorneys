@@ -300,7 +300,44 @@ export default async function handler(req: any, res: any) {
       message,
       programme,
       attachments = [],
+      website,
+      formLoadedAt,
     } = body || {};
+
+    // 1. Invisible Honeypot check
+    if (typeof website === 'string' && website.trim().length > 0) {
+      return res.status(200).json({ success: true, filtered: true });
+    }
+
+    // 2. Minimum form fill-time check (blocks direct API bots and instant auto-fillers)
+    const elapsedMs = typeof formLoadedAt === 'number' ? Date.now() - formLoadedAt : 0;
+    if (!formLoadedAt || elapsedMs < 2000 || elapsedMs > 24 * 60 * 60 * 1000) {
+      return res.status(200).json({ success: true, filtered: true });
+    }
+
+    // 3. Gibberish & Gmail dot-trick spam filter
+    const looksLikeRandomGibberish = (val?: string) => {
+      if (!val || typeof val !== 'string') return false;
+      const t = val.trim();
+      if (t.length < 12 || /\s/.test(t)) return false;
+      const caseTransitions = (t.match(/[a-z][A-Z]|[A-Z][a-z]/g) || []).length;
+      const hasNoVowels = !/[aeiouy]/i.test(t);
+      return caseTransitions >= 4 || hasNoVowels;
+    };
+
+    const emailParts = String(email || '').trim().toLowerCase().split('@');
+    const isGmailDotSpam =
+      emailParts.length === 2 &&
+      (emailParts[1] === 'gmail.com' || emailParts[1] === 'googlemail.com') &&
+      (emailParts[0].match(/\./g) || []).length >= 4;
+
+    if (
+      looksLikeRandomGibberish(fullName) ||
+      looksLikeRandomGibberish(message) ||
+      isGmailDotSpam
+    ) {
+      return res.status(200).json({ success: true, filtered: true });
+    }
 
     if (!fullName || !email) {
       return res.status(400).json({ error: 'Name and email are required.' });

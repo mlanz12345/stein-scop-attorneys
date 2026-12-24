@@ -42,6 +42,8 @@ export default function ContactPage() {
   const [phone, setPhone] = useState('');
   const [organisation, setOrganisation] = useState('');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
+  const formLoadedAtRef = useRef<number>(Date.now());
 
   // Career Upload Files
   const [cvFile, setCvFile] = useState<File | null>(null);
@@ -147,6 +149,8 @@ export default function ContactPage() {
           programme: isCareerMode ? getProgrammeTitle() : undefined,
           message,
           attachments,
+          website,
+          formLoadedAt: formLoadedAtRef.current,
         }),
       });
 
@@ -445,6 +449,22 @@ export default function ContactPage() {
                 </motion.div>
               ) : (
                 <form id="contact-form" onSubmit={handleSubmit} className="space-y-8">
+                  {/* Invisible Honeypot Field for Anti-Spam */}
+                  <div
+                    aria-hidden="true"
+                    style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden', opacity: 0, pointerEvents: 'none' }}
+                  >
+                    <label htmlFor="website-url">Website</label>
+                    <input
+                      id="website-url"
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                    />
+                  </div>
                   {/* GTM Tracking Hidden Inputs */}
                   <input type="hidden" id="nature-of-enquiry" name="nature-of-enquiry" value="New Client" />
                   <input type="hidden" id="preferred-contact" name="preferred-contact" value="Email" />
